@@ -6,6 +6,7 @@ Any theorem proofed and verified by LogicVerifer contributes a wiki page. In the
 1. The name of the theorem
 2. **Original** Author
 3. Details explanation of the theorem. (In human language)
+3. Axiomatic system used
 4. Proof section in mathematical statements
     * Link to lemmas, propositions and axioms used
     * Deduction rules applied
@@ -20,15 +21,51 @@ There are only two rules for propositional logic syntax
 2. If *A*, *B* is a formula, then *(A&B)* is a formula.
 
 ### Application level
-A theorem/axiom/lemma/proposition is represented by an unique ID, together with the symbolic statement. For example:
+We share refer to a theorem/axiom/lemma/proposition/premises derived as a **consequence**. We will first have some predefined atomic formula. Each consists of a unique Id and its translation. For consequence, they have their own Id, translation, formula, type and a proof. 
 
-Id | Symbolic statement | Translation | Type | Reason
-:--|:------------------:|:-----------:|:----:|:------:
-1 | 1 | It is raining | Premise
-2 | 2 | It is cloudy | Premise
-3 | (1&2) | It is raining and it is cloudy | Conclusion | And Introduction
+Note that for propositional logic, it is known if a formula is derived from a set of formula, then it is a consequence (soundness). However, we are not going into the details here.
 
+For example:
 
+#### Atomic Formula
+ Id | Translation
+:---|:-----------:
+A1 | It is raining
+A2 | It is cloudy
+
+#### Axiomatic System
+An axiomatic system include axioms, logic system. User must pick one on the axiomatic system while working on a proof. Example axiomatic system might include PA, ZF, ZFC or some user defined axiomatic system.
+
+ Id | Axiomatic System Name | Axioms | Logic System
+:---|:---------------------:|:------:|:------------:
+AS1 | User definied AS | \{A1, (A1->A2)\} | Propositional Logic
+AS2 | PA | PA axioms | First order logic (?)
+AS3 | ZFC | ZFC axioms | Second order logic (?)
+
+#### Premise
+
+#### Consequence
+Id | Translation | Formula | Proof | Axiomatic System
+:--|:-----------:|:-------:|:-----:|:----------------:
+F1 | It is raining | A1 | Premise (AS1) | AS1
+F2 | It is raining only if it is cloudy | (A1->A2) | Premise (AS1) | AS1
+F3 | It is cloudy | A2 | Modus Ponens (F1,F2) | AS1
+F4 | It is raining and it is cloudy | (A1&A2) | And Introduction (F1,F3) | AS1
+F5 | It is not "not raining or not cloudy" | ~(~A1\|~A2) | De Morgan's laws (F4), Double Negation (F1, F3) | AS1
+
+Note that we don't need to construct a wiki page for each immediate result, but only the important one.
+
+#### Proof
+A proof is a set of statements. A proof can be constructed by smaller/shorter existing proof. Existing proof includes some primitive like And Introduction, De Morgan's laws, Double Negation, which are predefined, and existing proof. Below is an example of proof schema:
+
+Id | Name | Formula 
+:--|:----:|:-------:
+P1 | Premise | \{A\}\|-A
+P2 | Double Negation | \{A\}\|-~~A
+P3 | And Introduction | \{A,B\}\|-(A&B)
+P4 | De Morgan's laws 1 | \{(A&B)\}\|-~(~A|~B)
+
+#### Parser
 Our parser should support parsing **UTF8** string which composes of the following. Any axioms, propositions, theorems are represented by their id (non-zero trailing ).
 
 1. Not ~A
