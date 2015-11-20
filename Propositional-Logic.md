@@ -1,20 +1,43 @@
-# Propositional Logic
-## Atomic Formula
+# Atomic Formula
 For example,
 
  Id | Symbol | Translation
 :--:|:------:|:-----------:
- 1 | A | It is raining
- 2 | B | It is cloudy
+ 1 | *A* | It is raining
+ 2 | *B* | It is cloudy
 
-## Formula
-Formula (or equivalently sentence) are constructed by atomic formulas together with propositional logic syntax rules. An atomic formula is a formula.
+# Formula
+Formula is atomic formula or constructed by atomic formulas using propositional logic syntax.
 
-## Syntax Rules
+# Syntax
 There are only two rules for propositional logic syntax
 
 1. If *F* is a formula, then *~F* (not F) is a formula.
 2. If *A*, *B* is a formula, then *(A&B)* is a formula.
+
+# Sementic
+
+#### Order of operation
+
+*~* has priority over *&*.
+
+#### Truth table for *~A*
+
+ *A* | *~A*
+:-:|:--:
+ F | T
+ T | F
+
+#### Truth table for *(A&B)*
+
+ *A* | *B* | *(A&B)*
+:-:|:-:|:-----:
+ F | F | F
+ F | T | F
+ T | F | F
+ T | T | T
+ 
+
 
 ## Representation of Theorem for Propositional Logic
 ### Syntax Rule
