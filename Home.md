@@ -42,9 +42,17 @@ AS1 | User definied AS | \{A1, (A1->A2)\} | Propositional Logic
 AS2 | PA | PA axioms | First order logic (?)
 AS3 | ZFC | ZFC axioms | Second order logic (?)
 
-#### Premise
+#### Rules
+A proof is a set of statements. A proof can be constructed by smaller/shorter existing proof. Existing proof includes some primitive like And Introduction, De Morgan's laws, Double Negation, which are predefined, and existing proof. Below is an example of proof schema:
 
-#### Consequence
+Id | Name | Formula 
+:--|:----:|:-------:
+P1 | Premise | \{A\}\|-A
+P2 | Double Negation | \{A\}\|-~~A
+P3 | And Introduction | \{A,B\}\|-(A&B)
+P4 | De Morgan's laws 1 | \{(A&B)\}\|-~(~A|~B)
+
+#### Proof
 Id | Translation | Formula | Proof | Axiomatic System
 :--|:-----------:|:-------:|:-----:|:----------------:
 F1 | It is raining | A1 | Premise (AS1) | AS1
@@ -55,16 +63,6 @@ F5 | It is not "not raining or not cloudy" | ~(~A1\|~A2) | De Morgan's laws (F4)
 
 Note that we don't need to construct a wiki page for each immediate result, but only the important one.
 
-#### Proof
-A proof is a set of statements. A proof can be constructed by smaller/shorter existing proof. Existing proof includes some primitive like And Introduction, De Morgan's laws, Double Negation, which are predefined, and existing proof. Below is an example of proof schema:
-
-Id | Name | Formula 
-:--|:----:|:-------:
-P1 | Premise | \{A\}\|-A
-P2 | Double Negation | \{A\}\|-~~A
-P3 | And Introduction | \{A,B\}\|-(A&B)
-P4 | De Morgan's laws 1 | \{(A&B)\}\|-~(~A|~B)
-
 #### Parser
 Our parser should support parsing **UTF8** string which composes of the following. Any axioms, propositions, theorems are represented by their id (non-zero trailing ).
 
@@ -74,5 +72,3 @@ Our parser should support parsing **UTF8** string which composes of the followin
 4. ~~If and only if (A<->B)~~
 5. ~~If (A<-B)~~
 6. ~~Only if (A->B)~~
-
-#### Parser
