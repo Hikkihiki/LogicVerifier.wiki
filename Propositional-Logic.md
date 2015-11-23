@@ -53,10 +53,16 @@ A formula is *satisfiable* if it is true under some assignment.
 A formula is *unsatisfiable*, or a contradiction if it is false under any assignment. E.g. *(A&~A)*
 
 #### Models
-We say and assignment *A* models a formula *F* if *F* is true under the assignment of *A*. We write *A\|=F*
+We say an assignment *A* models a formula *F* if *A(F) = T*. We write *A\|=F*.
+
+We say an assignment *A* models a *set of formula F' = \{F1, F2, ...\}* if for all *i*, *A\|=Fi*. We write *A\|=F'*.
 
 #### Consequence
-A formula *G* is a consequence of formula *F* if for all assignment *A*, *A\|=F* then *A\|=G*. We write *F\|=G*. It can be proofed that *F\|=G* if and only if *F->G* is a tautology.
+A formula *G* is a consequence of formula *F* if for all assignment *A*, *A\|=F* then *A\|=G*. We write *F\|=G*. 
+
+It can be proofed that *F\|=G* if and only if *F->G* is a tautology.
+
+A formula *G* is a consequence of *set of formula F'* if for all assignment *A*, *A\|=F'* then *A\|=G*. We write *F'\|=G*.
 
 #### Equivalent
 For formula *F, G*, if both *F\|=G* and *G\|=F*, we say *F* and *G* are equivalent. We write *F==G*. It can be proofed that *F==G* if and only if *F<->G* is a tautology.
