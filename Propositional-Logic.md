@@ -1,4 +1,6 @@
-# Atomic Formula
+# 1. Definition
+
+### Atomic Formula
 For example,
 
  Id | Symbol | Translation
@@ -6,16 +8,16 @@ For example,
  1 | *A* | It is raining
  2 | *B* | It is cloudy
 
-# Formula
-Formula is atomic formula or constructed by atomic formulas using propositional logic syntax.
+### Formula
+Formula is an atomic formula or constructed by atomic formulas using propositional logic syntax.
 
-# Syntax
+### Syntax
 There are only two rules for propositional logic syntax
 
 1. If *F* is a formula, then *~F* (not F) is a formula.
 2. If *A*, *B* is a formula, then *(A&B)* is a formula.
 
-# Sementic
+### Sementic
 
 #### Order of operation
 
@@ -36,22 +38,12 @@ There are only two rules for propositional logic syntax
  F | T | F
  T | F | F
  T | T | T
- 
 
-
-## Representation of Theorem for Propositional Logic
-### Syntax Rule
-There are only two rules for propositional logic syntax
-
-1. If *F* is a formula, then *~F* (not F) is a formula.
-2. If *A*, *B* is a formula, then *(A&B)* is a formula.
-
+# 2. Representation of Theorem for Propositional Logic
 ### Application level
-We share refer to a theorem/axiom/lemma/proposition/premises derived as a **consequence**. We will first have some predefined atomic formula. Each consists of a unique Id and its translation. For consequence, they have their own Id, translation, formula, type and a proof. 
+We share refer to a theorem/axiom/lemma/proposition/premises derived as a **consequence**. We will first have some predefined premises. Each consists of a unique Id and its translation. For consequence, they have their own Id, translation, formula, type and a proof. 
 
-Note that for propositional logic, it is known if a formula is derived from a set of formula, then it is a consequence (soundness). However, we are not going into the details here.
-
-For example:
+Note that for propositional logic, it is known that if a formula is derived from a set of formula, then it is a consequence (soundness). However, we are not going into the details here.
 
 #### Axiomatic System
 An axiomatic system include axioms, logic system. User must pick one on the axiomatic system while working on a proof. Example axiomatic system might include PA, ZF, ZFC or some user defined axiomatic system.
