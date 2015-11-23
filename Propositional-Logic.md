@@ -67,7 +67,22 @@ A formula *G* is a consequence of *set of formula F'* if for all assignment *A*,
 #### Equivalent
 For formula *F, G*, if both *F\|=G* and *G\|=F*, we say *F* and *G* are equivalent. We write *F==G*. It can be proofed that *F==G* if and only if *F<->G* is a tautology.
 
-# 2. Representation of Theorem for Propositional Logic
+# 2. What do we mean when we say we want to proof a theorem?
+When we say we want to proof a theorem (e.g. a formula *G* is true), there is a set of formula/premises/axioms *F' = \{F1, F2, ...\}* that we would like to start with.
+
+It will be great to show that *G* is a tautology, however, it is useful enough to show that *F'|=G*. That is when *A* an assignment models *F'*, then we know that *A models G* as well. Note that the exact assignment *A* is not important, as long as it models *F'*. Whether there exists such an *A* is another problem.
+
+An analog example will be the Peano axioms for natural number. Roughly, natural number satisfied the Peano axioms. On the other hand, some set-theoretical construction could also resemble natural number in a sense that satisfied Peano axioms. Therefore, theorem proven by Peano axioms is true for both models. (?)
+
+In summary, to proof a theorem *G* from set of axioms *F'*, its the same as saying that we want to show *F'|=G*. By soundness theorem of propositional logic, we know that 
+
+|if *F'|-G*, then *F'|=G*.
+
+Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are plenty of such rules. For example, Modus Ponen could be written as *\{A, (A->B)\}\|-B*.
+
+what we mean is that given any assignment *A* such that the set of premise *F'* is true, i.e. *A|=F'*, implies *A|=G* as well. This means we want to show *F'|=G*. Note that the assignment *A* is not specified. As long as *A* models all the premises *F'*, *G* should follows.
+
+# 3. Representation of Theorem for Propositional Logic
 ### Application level
 We share refer to a theorem/axiom/lemma/proposition/premises derived as a **consequence**. We will first have some predefined premises. Each consists of a unique Id and its translation. For consequence, they have their own Id, translation, formula, type and a proof. 
 
