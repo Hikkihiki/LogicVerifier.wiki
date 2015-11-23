@@ -78,7 +78,7 @@ In summary, to proof a theorem *G* from set of axioms *F'*, its the same as sayi
 
 |if *F'|-G*, then *F'|=G*.
 
-Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are plenty of such rules. For example, Modus Ponen could be written as *\{A, (A->B)\}\|-B*.
+Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are plenty of such rules. For example, Modus Ponen could be written as *\{A, (A->B)\}\|-B*. Now what do we mean a set of formula *F'\|-G*? We mean the formula *(F1 & F2 & ...) \|- G*, i.e. *((F1 & F2 & ...)->G)* is a tautology. In other word, if *F1, F2, ...* are true, *G* is also true.
 
 what we mean is that given any assignment *A* such that the set of premise *F'* is true, i.e. *A|=F'*, implies *A|=G* as well. This means we want to show *F'|=G*. Note that the assignment *A* is not specified. As long as *A* models all the premises *F'*, *G* should follows.
 
