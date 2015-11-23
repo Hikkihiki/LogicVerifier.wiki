@@ -84,12 +84,25 @@ Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are 
 
 These rules like Modus Ponen could be verify independently, we want to show that if *\{A, (A->B)\}\|-B*, i.e. *((A & (A->B))->B)* is a tautology, then *\{A, (A->B)\}|=B*. This could be done by checking truth table.
 
+# 2. What exactly is a proof
+First, we have some formula that we want to show it is true under some premises. So we have two things here, 
+
+1. Set of premises, denote by *F' = {F1, F2, ...}* such that we assume the underlying model satisfied these premises. I.e. *F1 = F2 = F3 = ... = T*.
+2. A formula *G* to be proven to be true.
+
+Symbolically, we want to show *F' \|= G*.
+
+Propositional logic is defined with rules like &-introdcution, Modus Ponen, etc as its proof system. These rules are all verified such that if ((F1 & F2 & ...) -> G) is a tautology, then *F' \|= G*. For example, for Modus Ponen with premises *{A, (A->B)}*, we could derive *B* as verified by the table below. (First row and last column)
+
 *A* | *B* | *(A->B)* | *((A & (A->B))->B)*
 :--:|:---:|:--------:|:-------------------:
 T | T | T | T
 T | F | F | T
 F | T | T | T
 F | F | T | T
+
+We shout hand *F' |- G* if *G* can be derived from *F'* by a rule in propositional logic.
+Define what is derived... (to be continue)
 
 # 3. Representation of Theorem for Propositional Logic
 ### Application level
