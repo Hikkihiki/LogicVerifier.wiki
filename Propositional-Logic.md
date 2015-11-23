@@ -41,25 +41,25 @@ There are only two rules for propositional logic syntax
 
 ### Terminology
 #### Assignment
-Given a set of atomic formula ~S = \{A1, A2, A3, ...\}~, an assignment ~A \: S -> {F, T}~ is a function assigning true or false to element in S.
+Given a set of atomic formula *S = \{A1, A2, A3, ...\}*, an assignment *A \: S -> \{F, T\}* is a function assigning true or false to element in *S*.
 
 #### Valid formula, Tautology
-A formula is ~valid~, or a tautology if it is true under any assignment. E.g. (A|~A)
+A formula is *valid*, or a tautology if it is true under any assignment. E.g. *(A\|~A)*
 
 #### Satisfiable
-A formula is ~satisfiable~ if it is true under some assignment.
+A formula is *satisfiable* if it is true under some assignment.
 
 #### Unsatisfiable, Contradiction
-A formula is ~unsatisfiable~, or a contradiction if it is false under any assignment. E.g. (A&~A)
+A formula is *unsatisfiable*, or a contradiction if it is false under any assignment. E.g. *(A&~A)*
 
 #### Models
-We say and assignment ~A~ models a formula ~F~ if ~F~ is true under the assignment of ~A~. We write ~A|=F~
+We say and assignment *A* models a formula *F* if *F* is true under the assignment of *A*. We write *A\|=F*
 
 #### Consequence
-A formula ~G~ is a consequence of formula ~F~ if for all assignment ~A~, ~A|=F~ then ~A|=G~. We write ~G|=F~
+A formula *G* is a consequence of formula *F* if for all assignment *A*, *A\|=F* then *A\|=G*. We write *G\|=F*
 
 #### Consequence vs implies
-For formula ~F, G~, ~F|=G~ if and only if ~F->G~ is a tautology.
+For formula *F, G*, *F\|=G* if and only if *F->G* is a tautology.
 
 # 2. Representation of Theorem for Propositional Logic
 ### Application level
