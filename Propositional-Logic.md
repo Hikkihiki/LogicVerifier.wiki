@@ -43,6 +43,8 @@ There are only two rules for propositional logic syntax
 #### Assignment
 Given a set of atomic formula *S = \{A1, A2, A3, ...\}*, an assignment *A \: S -> \{F, T\}* is a function assigning true or false to element in *S*.
 
+Note that *S* is a set of atmoic formulas instead of formulas, so to write out all possible assignments in truth table (each row represents one assignment), you **must** start with columns of atomic formulas.
+
 #### Valid formula, Tautology
 A formula is *valid*, or a tautology if it is true under any assignment. E.g. *(A\|~A)*
 
@@ -80,7 +82,14 @@ In summary, to proof a theorem *G* from set of axioms *F'*, its the same as sayi
 
 Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are plenty of such rules. For example, Modus Ponen could be written as *\{A, (A->B)\}\|-B*. Now what do we mean a set of formula *F'\|-G*? We mean the formula *(F1 & F2 & ...) \|- G*, i.e. *((F1 & F2 & ...)->G)* is a tautology. In other word, if *F1, F2, ...* are true, *G* is also true.
 
-what we mean is that given any assignment *A* such that the set of premise *F'* is true, i.e. *A|=F'*, implies *A|=G* as well. This means we want to show *F'|=G*. Note that the assignment *A* is not specified. As long as *A* models all the premises *F'*, *G* should follows.
+These rules like Modus Ponen could be verify independently, we want to show that if *\{A, (A->B)\}\|-B*, i.e. *((A & (A->B))->B)* is a tautology, then *\{A, (A->B)\}|=B*. This could be done by checking truth table.
+
+*A* | *B* | *(A->B)* | *((A & (A->B))->B)*
+:--:|:---:|:--------:|:-------------------:
+T | T | T | T
+T | F | F | T
+F | T | T | T
+F | F | T | T
 
 # 3. Representation of Theorem for Propositional Logic
 ### Application level
