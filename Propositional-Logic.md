@@ -56,10 +56,10 @@ A formula is *unsatisfiable*, or a contradiction if it is false under any assign
 We say and assignment *A* models a formula *F* if *F* is true under the assignment of *A*. We write *A\|=F*
 
 #### Consequence
-A formula *G* is a consequence of formula *F* if for all assignment *A*, *A\|=F* then *A\|=G*. We write *G\|=F*
+A formula *G* is a consequence of formula *F* if for all assignment *A*, *A\|=F* then *A\|=G*. We write *G\|=F*. It can be proofed that *G\|=F* if and only if *G->F* is a tautology.
 
-#### Consequence vs implies
-For formula *F, G*, *F\|=G* if and only if *F->G* is a tautology.
+#### Equivalent
+For formula *F, G*, if both *F\|=G* and *G\|=F*, we say *F* and *G* are equivalent. We write *F==G*. It can be proofed that *F==G* if and only if *F<->G* is a tautology.
 
 # 2. Representation of Theorem for Propositional Logic
 ### Application level
