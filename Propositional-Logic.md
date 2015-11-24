@@ -98,7 +98,9 @@ A proof is trying to show that *F' \|= G*. In other words, for all assignment *A
 A universal method to show *F' \|= G* by truth table. However this is not efficient with increasingly more premises in *F'*. That why a logic system is usually equipped with rules to *derive* formula.
 
 # 3. Deriving formula
-Proposition: For any formula *F* and *G*, *F \|= G* if and only if *(F -> G)* is a tautology.
+Recall from previous section that our target is to show *F' \|= G*, i.e. *G* is a **consequence** of *F*. A logic system is equipped with rules that allow us to **derive** formula *G* from a set of formula *F'*, we write *F' \|- G*. Whenever the formula *G* **derived** is really a **consequence** of *F'*, we say that the logic system is sound.
+ 
+**Proposition:** For any formula *F* and *G*, *F \|= G* if and only if *(F -> G)* is a tautology.
 
 Symbolically, we want to show *F' \|= G*.
 
