@@ -108,7 +108,7 @@ Modus Ponen is a rule written as *\{A, (A -> B)\} \|- B*. We want to verify that
 
 **Proposition:** For any formula *F* and *G*, *F \|= G* if and only if *(F -> G)* is a tautology.
 
-By the above proposition, for Modus Ponen, if *((A & (A -> B)) -> B)* is a tautology, then we have *(A & (A -> B)) \|= B*. With the help of another rule call &-introduction (you may assume that it have been verified to be sound), we know that *\{A, (A->B)\} \|= (A & (A->B))*. Therefore, we could draw the conclusion *\{A, (A -> B)\} \|= B* if we show that *((A & (A -> B)) -> B)* is a tautology. This could be done by a truth table.
+By the above proposition, for Modus Ponen, if *((A & (A -> B)) -> B)* is a tautology, then we have *(A & (A -> B)) \|= B*. With the help of another rule call And-introduction (you may assume that it have been verified to be sound), we know that *\{A, (A->B)\} \|= (A & (A->B))*. Therefore, we could draw the conclusion *\{A, (A -> B)\} \|= B* if we show that *((A & (A -> B)) -> B)* is a tautology. This could be done by a truth table.
 
 *A* | *B* | *(A->B)* | *((A & (A->B))->B)*
 :--:|:---:|:--------:|:-------------------:
@@ -116,6 +116,15 @@ T | T | T | T
 T | F | F | T
 F | T | T | T
 F | F | T | T
+
+That are many more rules than just Modus Ponen in propositional logic. Which could all be verified to be sound in a similar fashion. By verifying that all these rules are sound, we proved that propositional logic is sound. Below list some of the rule used by propositional logic. As long as a rule is sound, we could add them to the propositional logic system using as an intermediate proof step.
+
+ Name | Formula 
+:----:|:-------:
+Premise | *\{A\} \|- A*
+Double Negation | *\{A\} \|- ~~A*
+And-Introduction | *\{A, B\} \|- (A&B)*
+De Morgan's laws 1 | *\{(A & B)\} \|- ~(~A \| ~B)*
 
 # 3. Representation of Theorem for Propositional Logic
 ### Application level
