@@ -1,3 +1,5 @@
+Reference: Shawn Hedman - A First Course in Logic, An Introduction to Model Theory, Proof Theory, Computability, and Complexity - Oxford University Press (2004)
+
 # 1. Definition
 
 ### Atomic Formula
@@ -85,10 +87,18 @@ Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are 
 These rules like Modus Ponen could be verify independently, we want to show that if *\{A, (A->B)\}\|-B*, i.e. *((A & (A->B))->B)* is a tautology, then *\{A, (A->B)\}|=B*. This could be done by checking truth table.
 
 # 2. What exactly is a proof
-First, we have some formula that we want to show it is true under some premises. So we have two things here, 
+The framework for constructing a proof consists of:
 
-1. Set of premises, denote by *F' = {F1, F2, ...}* such that we assume the underlying model satisfied these premises. I.e. *F1 = F2 = F3 = ... = T*.
-2. A formula *G* to be proven to be true.
+1. A formula *G* to be proven to be true.
+2. Set of premises, denote by *F' = {F1, F2, ...}*
+3. The assignment *A* that models *F'*.
+
+A proof is trying to show that *F' \|= G*. In other words, for all assignment *A*, if *A \|= F'* then *A \|= G*. Note that the exact assignment *A* is not important.
+
+A universal method to show *F' \|= G* by truth table. However this is not efficient with increasingly more premises in *F'*. That why a logic system is usually equipped with rules to *derive* formula.
+
+# 3. Deriving formula
+Proposition: For any formula *F* and *G*, *F \|= G* if and only if *(F -> G)* is a tautology.
 
 Symbolically, we want to show *F' \|= G*.
 
