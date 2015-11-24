@@ -100,17 +100,15 @@ A universal method to show *F' \|= G* by truth table. However this is not effici
 # 3. Deriving formula
 Recall from previous section that our target is to show *F' \|= G*, i.e. *G* is a **consequence** of *F*. A logic system is equipped with rules that allow us to **derive** formula *G* from a set of formula *F'*, we write *F' \|- G*. Whenever the formula *G* **derived** is really a **consequence** of *F'*, we say that the logic system is sound.
 
-*Soundness:* A logic system is sound if *F' \|- G* then *F' \|= G*.
+**Soundness:** A logic system is sound if *F' \|- G* then *F' \|= G*.
 
-It is known that propositional logic is sound. This is because every single rule equipped by propositional logic is verified such that it is sound. We show for example, the rule Modus Ponen is sound. 
+It is known that propositional logic is sound. This is because every single rule equipped by propositional logic is verified such that it is sound. We show for example, that the rule Modus Ponen is sound. 
 
-Modus Ponen is a rule that allow us to derive *B* from *A* and *(A -> B)*, we write *\{A, (A -> B)\} \|- B*. We want to verify that *\{A, (A -> B)\} \|= B*.
- 
+Modus Ponen is a rule written as *\{A, (A -> B)\} \|- B*. We want to verify that *\{A, (A -> B)\} \|= B*. Below is an useful proposition for the job.
+
 **Proposition:** For any formula *F* and *G*, *F \|= G* if and only if *(F -> G)* is a tautology.
 
-Symbolically, we want to show *F' \|= G*.
-
-Propositional logic is defined with rules like &-introdcution, Modus Ponen, etc as its proof system. These rules are all verified such that if ((F1 & F2 & ...) -> G) is a tautology, then *F' \|= G*. For example, for Modus Ponen with premises *{A, (A->B)}*, we could derive *B* as verified by the table below. (First row and last column)
+By the above proposition, for Modus Ponen, if *((A & (A -> B)) -> B)* is a tautology, then we have *(A & (A -> B)) \|= B*. With the help of another rule call &-introduction (you may assume that it have been verified to be sound), we know that *\{A, (A->B)\} \|= (A & (A->B))*. Therefore, we could draw the conclusion *\{A, (A -> B)\} \|= B* if we show that *((A & (A -> B)) -> B)* is a tautology. This could be done by a truth table.
 
 *A* | *B* | *(A->B)* | *((A & (A->B))->B)*
 :--:|:---:|:--------:|:-------------------:
@@ -118,9 +116,6 @@ T | T | T | T
 T | F | F | T
 F | T | T | T
 F | F | T | T
-
-We shout hand *F' |- G* if *G* can be derived from *F'* by a rule in propositional logic.
-Define what is derived... (to be continue)
 
 # 3. Representation of Theorem for Propositional Logic
 ### Application level
