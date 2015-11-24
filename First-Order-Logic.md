@@ -43,3 +43,9 @@ The free variables of a formula \phi are the variables without quantifying by a 
 
 ### Sentence
 A sentence of first order logic is a formula without free variables. The notion of truth is only available in sentence but not formula with free variables.
+
+# Semantic
+### Structure
+Just like assignment in propositional logic assign truth value to atomic formula, structure in first order logic gives context on determining the truth value to atomic formula.
+
+A structure describes the **underlying set, constants, functions and relations**.
