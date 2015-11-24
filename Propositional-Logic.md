@@ -1,38 +1,42 @@
-Reference: Shawn Hedman - A First Course in Logic, An Introduction to Model Theory, Proof Theory, Computability, and Complexity - Oxford University Press (2004)
+*Reference: Shawn Hedman - A First Course in Logic, An Introduction to Model Theory, Proof Theory, Computability, and Complexity - Oxford University Press (2004)*
 
-# 1. Definition
+# 1. Prerequicite
+### Atomic Formula & Formula
+They are any assertion which we could assign a truth value, for example,
 
-### Atomic Formula
-For example,
+Symbol | Translation
+:------:|:-----------:
+*A* | It is raining
+*B* | It is cloudy
 
- Id | Symbol | Translation
-:--:|:------:|:-----------:
- 1 | *A* | It is raining
- 2 | *B* | It is cloudy
-
-### Formula
 Formula is an atomic formula or constructed by atomic formulas using propositional logic syntax.
 
 ### Syntax
-There are only two rules for propositional logic syntax
+Syntax define how a formula/sentence of propositional logic is correctly constructed.
+There are only two primitive rules for propositional logic syntax,
 
-1. If *F* is a formula, then *~F* (not F) is a formula.
-2. If *A*, *B* is a formula, then *(A&B)* is a formula.
+1. If *F* is a formula, then *~F* is a formula.
+2. If *A*, *B* is a formula, then *(A & B)* is a formula.
 
-### Sementic
+One could add more rule like
 
-#### Order of operation
+* If *A*, *B* is a formula, then *(A | B)* is a formula.
+* If *A*, *B* is a formula, then *(A -> B)* is a formula.
+* If *A*, *B* is a formula, then *(A <-> B)* is a formula.
+
+which are convenient but not necessary. Everything can be replaced by formula using rule 1 and 2 only.
+
+### Semantic
+Semantic concerns about how to interpret a given formula/sentence, for example how should we interpret *~A & B*? Is it *~(A & B)* or *(~A) & B*?
 
 *~* has priority over *&*.
 
-#### Truth table for *~A*
+Semantic also deals with how to interpret each symbols, this could be represented by truth table.
 
  *A* | *~A*
 :-:|:--:
  F | T
  T | F
-
-#### Truth table for *(A&B)*
 
  *A* | *B* | *(A&B)*
 :-:|:-:|:-----:
@@ -41,50 +45,37 @@ There are only two rules for propositional logic syntax
  T | F | F
  T | T | T
 
+Since ~ and & are all the symbols that we need, this is enough to fully describe the semantic of propositional logic. Again, for convenient, we may include the precedence of other symbols and their truth tables.
+
 ### Terminology
-#### Assignment
+##### Assignment
 Given a set of atomic formula *S = \{A1, A2, A3, ...\}*, an assignment *A \: S -> \{F, T\}* is a function assigning true or false to element in *S*.
 
-Note that *S* is a set of atmoic formulas instead of formulas, so to write out all possible assignments in truth table (each row represents one assignment), you **must** start with columns of atomic formulas.
+Note that *S* is a set of atomic formulas instead of formulas, so to write out all possible assignments in truth table (each row represents one assignment), you **must** start with columns of atomic formulas.
 
-#### Valid formula, Tautology
-A formula is *valid*, or a tautology if it is true under any assignment. E.g. *(A\|~A)*
+##### Valid formula, Tautology
+A formula is *valid*, or a tautology if it is true under any assignment. E.g. *(A \| ~A)*
 
-#### Satisfiable
+##### Satisfiable
 A formula is *satisfiable* if it is true under some assignment.
 
-#### Unsatisfiable, Contradiction
-A formula is *unsatisfiable*, or a contradiction if it is false under any assignment. E.g. *(A&~A)*
+##### Unsatisfiable, Contradiction
+A formula is *unsatisfiable*, or a contradiction if it is false under any assignment. E.g. *(A & ~A)*
 
-#### Models
-We say an assignment *A* models a formula *F* if *A(F) = T*. We write *A\|=F*.
+##### Models
+We say an assignment *A* models a formula *F* if *A(F) = T*. We write *A \|= F*.
 
-We say an assignment *A* models a *set of formula F' = \{F1, F2, ...\}* if for all *i*, *A\|=Fi*. We write *A\|=F'*.
+We say an assignment *A* models a *set of formula F' = \{F1, F2, ... \}* if for all *i*, *A \|= Fi*. We write *A \|= F'*.
 
-#### Consequence
-A formula *G* is a consequence of formula *F* if for all assignment *A*, *A\|=F* then *A\|=G*. We write *F\|=G*. 
+##### Consequence
+A formula *G* is a consequence of formula *F* if for all assignment *A*, *A \|= F* then *A \|= G*. We write *F \|= G*. 
 
-It can be proofed that *F\|=G* if and only if *F->G* is a tautology.
+It can be proven that *F \|= G* if and only if *F -> G* is a tautology.
 
-A formula *G* is a consequence of *set of formula F'* if for all assignment *A*, *A\|=F'* then *A\|=G*. We write *F'\|=G*.
+A formula *G* is a consequence of *set of formula F'* if for all assignment *A*, *A \|= F'* then *A \|= G*. We write *F' \|= G*.
 
-#### Equivalent
-For formula *F, G*, if both *F\|=G* and *G\|=F*, we say *F* and *G* are equivalent. We write *F==G*. It can be proofed that *F==G* if and only if *F<->G* is a tautology.
-
-# 2. What do we mean when we say we want to proof a theorem?
-When we say we want to proof a theorem (e.g. a formula *G* is true), there is a set of formula/premises/axioms *F' = \{F1, F2, ...\}* that we would like to start with.
-
-It will be great to show that *G* is a tautology, however, it is useful enough to show that *F'|=G*. That is when *A* an assignment models *F'*, then we know that *A models G* as well. Note that the exact assignment *A* is not important, as long as it models *F'*. Whether there exists such an *A* is another problem.
-
-An analog example will be the Peano axioms for natural number. Roughly, natural number satisfied the Peano axioms. On the other hand, some set-theoretical construction could also resemble natural number in a sense that satisfied Peano axioms. Therefore, theorem proven by Peano axioms is true for both models. (?)
-
-In summary, to proof a theorem *G* from set of axioms *F'*, its the same as saying that we want to show *F'|=G*. By soundness theorem of propositional logic, we know that 
-
-|if *F'|-G*, then *F'|=G*.
-
-Therefore, a proof is the step by step boil down of showing *F'\|-G*. There are plenty of such rules. For example, Modus Ponen could be written as *\{A, (A->B)\}\|-B*. Now what do we mean a set of formula *F'\|-G*? We mean the formula *(F1 & F2 & ...) \|- G*, i.e. *((F1 & F2 & ...)->G)* is a tautology. In other word, if *F1, F2, ...* are true, *G* is also true.
-
-These rules like Modus Ponen could be verify independently, we want to show that if *\{A, (A->B)\}\|-B*, i.e. *((A & (A->B))->B)* is a tautology, then *\{A, (A->B)\}|=B*. This could be done by checking truth table.
+##### Equivalent
+For formula *F, G*, if both *F \|= G* and *G \|= F*, we say *F* and *G* are equivalent. We write *F == G*. It can be proofed that *F == G* if and only if *F <-> G* is a tautology.
 
 # 2. What exactly is a proof
 The framework for constructing a proof consists of:
@@ -126,7 +117,7 @@ Double Negation | *\{A\} \|- ~~A*
 And-Introduction | *\{A, B\} \|- (A&B)*
 De Morgan's laws 1 | *\{(A & B)\} \|- ~(~A \| ~B)*
 
-# 3. Representation of Theorem for Propositional Logic
+# 4. Representation of Theorem for Propositional Logic
 ### Application level
 We share refer to a theorem/axiom/lemma/proposition/premises derived as a **consequence**. We will first have some predefined premises. Each consists of a unique Id and its translation. For consequence, they have their own Id, translation, formula, type and a proof. 
 
