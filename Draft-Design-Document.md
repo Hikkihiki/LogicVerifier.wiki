@@ -6,9 +6,9 @@ Any theorem proofed and verified by LogicVerifer contributes a wiki page. In the
 2. **Original** author
 3. Formal statements (In human language)
 3. Details explanation of the theorem (In human language)
+3. Underlying model
 3. Symbolic statements
 3. Axiomatic system used
-3. Underlying model
 4. Proof section in mathematical statements
     * Link to lemmas, propositions and axioms used
     * Deduction rules applied
