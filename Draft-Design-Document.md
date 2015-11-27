@@ -17,8 +17,36 @@ Any theorem proofed and verified by LogicVerifer contributes a wiki page. In the
 
 # 2. Representation of Propositional Logic
 
-1. Parser.
-2. Rules like And-introduction, Modus Ponen, etc. e.g. in the form of *\{A, B\} \|- (A & B)*.
+### Formula
+
+##### Shall we convert formula into something like CNF for storage or comparison?
+
+This seems to be unnecessary. The reason to convert to normal form or canonical normal form is to make equality comparison. For example, given two formula *F* and *G* composed of same set of atomic formula, we would like to know if their truth table is exactly the same (maybe up to a permutation of atomic formula).
+
+First, with n atomic formula, we could compose 2^(2^n) different formulas. Therefore, to uniquely represents any formula, we need an O(exp(n)) bit string. 
+
+Second, if we just compare the truth table of two formula, it take O(exp(n)) time which is the same as converting to CNF.
+
+Currently, I don't think we have faster than exponential time algorithm for this task. Therefore, let's focus on n <= 10.
+
+##### Some requirement
+
+1. We would like to convert the representation to "closer-to-human-understanding" level at the page. It is ideal to have the formula already making of ~, &, |, <->, ->, <- etc instead of just ~, &.
+2. The representation should be efficient to be parsed and computing its truth value.
+
+### Syntax
+Syntax is represented by context-free language parser. Implementing 2 rules (or more)
+    * AtomicFormula = {1-9} {0-9}
+    * Formula = AtomicFormula | ~Formula | (Formula & Formula)
+
+### Semantic
+1. Semantic is represented by a table for precedence of operator.
+2. Truth table for each operator like ~, &, |, <->, etc...
+
+### Rules
+Human usable rules for derivation. Rules like And-introduction, Modus Ponen, etc. e.g. in the form of *\{A, B\} \|- (A & B)*. In the form of
+1. A set of Premises (not restricting in size)
+2. Derived formula (only one formula is allow, so that future proof would apply this rule only when absolutely necessary.)
 
 # 3. Steps in proofing
 
