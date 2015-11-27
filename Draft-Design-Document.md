@@ -68,7 +68,8 @@ C | F | It is indoor.
 | ~C | T
 | ((A & ~C) -> B) | T
 
-3. Proof steps, 
+3. Proof steps,
+
  Step | Conclusion | Rules | Premises 1 | Premises 2 
 :----:|:----------:|:-----:|:----------:|:----------:
  1 | (A & ~C) | And-introduction | A | ~C
