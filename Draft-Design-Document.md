@@ -45,16 +45,36 @@ Syntax is represented by context-free language parser. Implementing 2 rules (or 
 
 ### Rules
 Human usable rules for derivation. Rules like And-introduction, Modus Ponen, etc. e.g. in the form of *\{A, B\} \|- (A & B)*. In the form of
+
 1. A set of Premises (not restricting in size)
 2. Derived formula (only one formula is allow, so that future proof would apply this rule only when absolutely necessary.)
 
 # 3. Steps in proofing
+1. Define atomic formula and their assigned truth value.
 
-1. Define atomic formula. E.g. *A = "It is raining.", B = "The floor is wet.", C = "It is indoor."*.
-2. Assignment to atomic formula. E.g. *A = T, B = T, C = F*.
-3. Premises *\{A, ~C, ((A & ~C) -> B)\}*, system make sure that the assignment models premises and premises are consistent.
-4. Proof step, e.g. 1. *\{A, ~C\} \|- (A & ~C)* (And-introduction), 2. *\{(A & ~C), ((A & ~C) -> B)\} \|- B* (Modus Ponen).
-5. Conclusion *B*.
+ Symbol | Truth Value | Human translation
+:------:|:-----------:|:-----------------:
+A | T | It is raining.
+B | T | The floor is wet.
+C | F | It is indoor.
+
+2. Define premises, system make sure that the assignment models premises (and therefore, consistent), 
+
+> The semantic definition states that a theory is consistent if and only if it has a model, i.e. there exists an interpretation under which all formulas in the theory are true
+
+| Premise | Truth Value
+|:-------:|:-----------:
+| A | T
+| ~C | T
+| ((A & ~C) -> B) | T
+
+3. Proof steps, 
+ Step | Conclusion | Rules | Premises 1 | Premises 2 
+:----:|:----------:|:-----:|:----------:|:----------:
+ 1 | (A & ~C) | And-introduction | A | ~C
+ 2 | B | Modus Ponen | (A & ~C) | ((A & ~C) -> B)
+
+4. Conclusion *B*.
 
 ### Application level
 
