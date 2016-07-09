@@ -10,10 +10,10 @@ For background heavy load tasks that involves calculations, user Python for more
 
 4. What database to be used? Criteria of choosing a database?
 Criteria:
-## Horizontal Scalable
-## Speed
-## Easily Extensible
-## Security (not a single bit should be altered without verification)
+1 Horizontal Scalable
+2 Speed
+3 Easily Extensible
+4 Security (not a single bit should be altered without verification)
 
 6. Database operation / API?
 
