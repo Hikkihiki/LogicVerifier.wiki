@@ -15,6 +15,8 @@ Criteria:
 3 Easily Extensible
 4 Security (not a single bit should be altered without verification)
 
+Decision: PostgreDB, ORM: Sequelize, CRUD in NodeJS microservice.
+
 6. Database operation / API?
 
 # Less important:
